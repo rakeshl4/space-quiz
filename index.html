@@ -549,37 +549,43 @@
         category: "The solar system",
         question: "Which star is the closest to Earth after the Sun?",
         answers: ["Sirius", "Proxima Centauri", "Vega", "Polaris"],
-        correct: 1
+        correct: 1,
+        explanation: "Proxima Centauri is the closest star to the Sun after the Sun itself, about 4.24 light-years away."
       },
       {
         category: "Red planet",
         question: "What gives Mars its reddish color?",
         answers: ["Copper dust", "Volcanic ash", "Iron oxide (rust)", "A warm atmosphere"],
-        correct: 2
+        correct: 2,
+        explanation: "Iron minerals in Martian dust and rocks oxidize, creating the reddish color of rust."
       },
       {
         category: "Moon landing",
         question: "Who was the first person to walk on the Moon?",
         answers: ["Buzz Aldrin", "Yuri Gagarin", "John Glenn", "Neil Armstrong"],
-        correct: 3
+        correct: 3,
+        explanation: "Neil Armstrong stepped onto the Moon during Apollo 11 in July 1969."
       },
       {
         category: "Giant worlds",
         question: "Which planet is the largest in our solar system?",
         answers: ["Jupiter", "Saturn", "Neptune", "Earth"],
-        correct: 0
+        correct: 0,
+        explanation: "Jupiter is the solar system's largest planet, more than twice as massive as all the other planets combined."
       },
       {
         category: "Deep space",
         question: "In what year was the Hubble Space Telescope launched?",
         answers: ["1981", "1990", "1997", "2004"],
-        correct: 1
+        correct: 1,
+        explanation: "The Space Shuttle Discovery carried Hubble into orbit in April 1990."
       },
       {
         category: "Ringed planet",
         question: "Saturn's rings are made mostly of…",
         answers: ["Gas and dust", "Liquid methane", "Ice and rocky debris", "Molten metal"],
-        correct: 2
+        correct: 2,
+        explanation: "Saturn's rings consist mostly of countless pieces of water ice, mixed with some rocky material and dust."
       },
       {
         category: "Our Moon",
@@ -590,25 +596,29 @@
           "The Moon changes shape as it cools",
           "We see different portions of its sunlit half as it orbits Earth"
         ],
-        correct: 3
+        correct: 3,
+        explanation: "As the Moon orbits Earth, our viewing angle changes, revealing different portions of its sunlit half."
       },
       {
         category: "Voyagers",
         question: "Which spacecraft is the most distant human-made object from Earth?",
         answers: ["Voyager 1", "Pioneer 10", "New Horizons", "Voyager 2"],
-        correct: 0
+        correct: 0,
+        explanation: "Voyager 1 launched in 1977 and has traveled farther from Earth than any other human-made object."
       },
       {
         category: "Jupiter",
         question: "What is Jupiter's Great Red Spot?",
         answers: ["A giant volcano", "A huge storm", "A crater", "A frozen ocean"],
-        correct: 1
+        correct: 1,
+        explanation: "The Great Red Spot is a giant, long-lasting storm in Jupiter's atmosphere."
       },
       {
         category: "Our galaxy",
         question: "What is the name of the galaxy that contains our solar system?",
         answers: ["Andromeda", "Whirlpool Galaxy", "The Milky Way", "Sombrero Galaxy"],
-        correct: 2
+        correct: 2,
+        explanation: "Our Sun and solar system are part of the Milky Way, a spiral galaxy containing billions of stars."
       }
     ];
 
@@ -679,11 +689,11 @@
       if (isCorrect) {
         score += 1;
         scoreDisplay.textContent = score;
-        feedback.textContent = ["Brilliant! That's right.", "You nailed it!", "Stellar answer!"][questionIndex % 3];
+        feedback.textContent = `${["Brilliant! That's right.", "You nailed it!", "Stellar answer!"][questionIndex % 3]} ${current.explanation}`;
         feedback.classList.add("is-correct");
       } else {
         selectedButton.classList.add("is-wrong");
-        feedback.textContent = `Not quite — the answer is ${current.answers[current.correct]}.`;
+        feedback.textContent = `Not quite — the answer is ${current.answers[current.correct]}. ${current.explanation}`;
         feedback.classList.add("is-wrong");
       }
 
